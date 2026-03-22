@@ -1,0 +1,134 @@
+# gameCore Configuration
+
+# Server/plugin display settings
+server-name: "gameCore"
+prefix: "&8[&bgameCore&8]&r"
+
+# Lobby settings
+lobby:
+  # World that contains the lobby (leave empty to use default world)
+  world: ""
+  # Spawn location - set via /setspawn
+  spawn:
+    world: "world"
+    x: 0.5
+    y: 64.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+
+# Queue settings
+queue:
+  # Countdown time in seconds before game starts
+  countdown: 15
+  # Minimum players required to start a game
+  min-players: 2
+  # Maximum players per game instance
+  max-players:
+    spleef: 8
+    tntrun: 8
+    hideandseek: 10
+  # When a game is full/ongoing, what happens to new joiners?
+  # Options: NEW_ARENA (start a new arena), SPECTATE (spectate current game and auto-join next)
+  full-game-behavior: "NEW_ARENA"
+
+# Game settings
+games:
+  hideandseek:
+    # Seconds hiders get before seeker is released
+    hider-head-start: 20
+    # How many seekers (1 recommended)
+    seeker-count: 1
+    # Game time limit in seconds
+    time-limit: 300
+    # XP rewards
+    xp:
+      win: 100
+      kill: 25
+      play: 5
+  tntrun:
+    # Speed potion effect amplifier (0 = Speed I, 1 = Speed II)
+    speed-amplifier: 0
+    # Jump boost amplifier
+    jump-amplifier: 0
+    # Delay in ticks before a block falls after being stepped on
+    block-fall-delay: 5
+    # 0 = no time limit (game ends when last player is standing)
+    time-limit: 0
+    xp:
+      win: 100
+      survived-longer: 10
+      play: 5
+  spleef:
+    time-limit: 300
+    xp:
+      win: 100
+      elimination: 15
+      play: 5
+
+# XP and Level system
+xp:
+  # Formula: total XP to reach level N = base * N * (N-1)
+  # e.g. base=50: L2=100, L3=300, L4=600, L5=1000
+  base: 50
+  # Maximum level
+  max-level: 50
+
+# Cosmetics - unlocked at specific levels
+cosmetics:
+  chat-colors:
+    1: "WHITE"
+    3: "YELLOW"
+    5: "GREEN"
+    8: "AQUA"
+    12: "LIGHT_PURPLE"
+    15: "GOLD"
+    20: "RED"
+    25: "DARK_PURPLE"
+    30: "DARK_AQUA"
+  trails:
+    5: "FLAME"
+    10: "HEART"
+    15: "ENCHANT"
+    20: "PORTAL"
+    25: "SNOWFLAKE"
+    30: "TOTEM"
+    35: "NOTE"
+    40: "SMOKE"
+  chat-tags:
+    5: "FLAME"
+    10: "STORM"
+    15: "SHADOW"
+    20: "CRYSTAL"
+    25: "ELITE"
+    30: "LEGEND"
+    35: "OMEGA"
+    40: "GALAXY"
+
+# Scoreboard settings
+scoreboard:
+  enabled: true
+  title: "&b&lgameCore"
+  update-interval: 10  # ticks
+  show-numbers: false   # show score numbers on the right side of the sidebar
+
+# Tab list settings
+tablist:
+  enabled: true
+  header: "\n&b&lgameCore\n"
+  footer: "\n&7Play minigames and earn XP!\n"
+
+# Welcome message (shown when a player joins the server)
+welcome:
+  enabled: true
+  # Title and subtitle shown on screen (empty string to disable)
+  title: "&b&lWelcome to &egameCore&b!"
+  subtitle: "&7Play minigames and earn XP!"
+  # Chat messages sent to the player (& color codes supported, empty line = blank)
+  messages:
+    - "&8&m------------------------------------------------"
+    - "  &b&lgameCore &8&l| &7Minigames Network"
+    - ""
+    - "  &e▶ &7/spleef &8· &7/tntrun &8· &7/hideandseek"
+    - "  &e▶ &7/cosmetics &8· &7/level &8· &7/help"
+    - "&8&m------------------------------------------------"

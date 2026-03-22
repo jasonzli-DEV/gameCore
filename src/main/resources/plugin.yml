@@ -1,0 +1,59 @@
+name: gameCore
+version: '${project.version}'
+main: com.jasonzli.gameCore.GameCore
+api-version: '1.21'
+description: A Hypixel-like server minigame plugin
+authors: [ jasonzli-DEV ]
+
+commands:
+  spawn:
+    description: Teleport to the main lobby spawn
+    usage: /spawn
+  setspawn:
+    description: Set the main lobby spawn
+    usage: /setspawn
+    permission: gamecore.admin
+  spleef:
+    description: Open the Spleef minigame menu
+    usage: /spleef
+  hideandseek:
+    description: Open the Hide and Seek minigame menu
+    usage: /hideandseek
+    aliases: [has, hns]
+  tntrun:
+    description: Open the TNT Run minigame menu
+    usage: /tntrun
+  level:
+    description: Check your or another player's level
+    usage: /level [player]
+  cosmetics:
+    description: Open the cosmetics menu
+    usage: /cosmetics
+  leavequeue:
+    description: Leave the current queue
+    usage: /leavequeue
+    aliases: [lq, leave]
+  setup:
+    description: Admin arena setup
+    usage: /setup <subcommand>
+    permission: gamecore.admin
+  help:
+    description: Show all gameCore commands
+    usage: /help
+    aliases: [gamecore, gc]
+  friend:
+    description: Manage your friends
+    usage: /friend <add|accept|deny|remove|list|info>
+    aliases: [friends]
+  party:
+    description: Manage your party
+    usage: /party <create|invite|accept|leave|kick|disband|info>
+    aliases: [p]
+
+permissions:
+  gamecore.admin:
+    description: Access to admin commands
+    default: op
+  gamecore.play:
+    description: Access to play minigames
+    default: true

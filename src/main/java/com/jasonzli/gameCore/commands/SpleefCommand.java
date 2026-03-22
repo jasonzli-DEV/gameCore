@@ -1,0 +1,38 @@
+package com.jasonzli.gameCore.commands;
+
+import com.jasonzli.gameCore.GameCore;
+import com.jasonzli.gameCore.gui.MinigameGUI;
+import com.jasonzli.gameCore.minigames.MinigameType;
+import com.jasonzli.gameCore.Utils;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+
+public class SpleefCommand implements CommandExecutor, TabCompleter {
+    private final GameCore plugin;
+    private final MinigameGUI gui;
+
+    public SpleefCommand(GameCore plugin) {
+        this.plugin = plugin;
+        this.gui = new MinigameGUI(plugin);
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(Utils.colorize("&cOnly players can use this command."));
+            return true;
+        }
+        gui.open(player, MinigameType.SPLEEF);
+        return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        return List.of();
+    }
+}
